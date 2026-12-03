@@ -2,6 +2,19 @@
 
 All notable changes to `@beastjs/devtools` are recorded here.
 
+## 0.2.0 (2026-12-04)
+
+### Breaking changes
+
+- Require `beast-tsrx` and `octane` `^0.29.0`. Upgrade both packages together.
+
+### Changed
+
+- Update the Rspack and Rsbuild adapters, TSRX tooling, Base UI, and Motion for
+  Octane 0.29.0.
+- Install TypeScript with DevTools so source editing works in apps that omit it.
+- Use the published Beast package for local development and CI.
+
 ## 0.1.23 (2026-10-17)
 
 ### Fixed
