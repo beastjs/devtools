@@ -52,7 +52,7 @@ createRoot(document.getElementById('app')!).render(App, { docsUrl: 'https://exam
 export const OVERLAY_MARKER = /["']beast-devtools["']/
 
 /** Matches Component Finder's source tag on the fixture's root element, as compiled into a template string. */
-export const SOURCE_TAG = /<main data-beast-src=\\+"src\/App\.btsx:\d+:1\\+" data-beast-component=\\+"App\\+"/
+export const SOURCE_TAG = /<main data-beast-src=src\/App\.btsx:\d+:1 data-beast-component=App[\s>]/
 
 /** Matches the overlay's stylesheet, which bundlers drop if the package hides its side effects. */
 export const OVERLAY_STYLES = /\.bdt-/

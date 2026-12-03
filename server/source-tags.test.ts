@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { compileBeastResult } from 'beast-tsrx'
 import { createOctaneCompiler } from 'octane/compiler/bundler'
+import { SOURCE_TAG } from '../test/dev-server.ts'
 import { isTaggable, tagSource } from './source-tags.ts'
 
 const FIXTURE = readFileSync(new URL('../test/fixtures/App.btsx', import.meta.url), 'utf8')
@@ -49,8 +50,8 @@ main#app.shell
     const tsrx = compileBeastResult(tagged, { filename: '/app/src/App.btsx', componentName: 'App' })
     expect(tsrx.diagnostics.filter((diagnostic) => diagnostic.severity === 'error')).toEqual([])
     const compiler = createOctaneCompiler({ root: '/app', environment: 'client', dev: true, profile: true, hmr: false })
-    const { code } = compiler.transform(tsrx.code, '/app/src/App.tsrx', { environment: 'client', dev: true })
-    expect(code).toMatch(/_\$template\("<main data-beast-src=\\"src\/App\.btsx:\d+:1\\" data-beast-component=\\"App\\"/)
+    const compiled = compiler.transform(tsrx.code, '/app/src/App.tsrx', { environment: 'client', dev: true })
+    expect(compiled?.code).toMatch(SOURCE_TAG)
   })
 })
 

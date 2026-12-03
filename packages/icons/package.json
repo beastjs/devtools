@@ -12,6 +12,6 @@
     "typecheck": "tsrx-tsc --noEmit"
   },
   "peerDependencies": {
-    "octane": "^0.13.8"
+    "octane": "^0.29.0"
   }
 }

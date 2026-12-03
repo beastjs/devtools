@@ -39,10 +39,9 @@ Production builds are untouched. The plugin runs on the dev server only.
 
 | Dependency                | Version                                 |
 | ------------------------- | --------------------------------------- |
-| `beast-tsrx`              | `^0.13.8`                               |
-| `octane`                  | `^0.13.8`                               |
+| `beast-tsrx`              | `^0.29.0`                               |
+| `octane`                  | `^0.29.0`                               |
 | Node.js                   | `>=22.22.2`                             |
-| `typescript` _(optional)_ | `>=5.0.0`, for typed props in refactors |
 
 Plus one bundler:
 
@@ -297,9 +296,10 @@ flowchart LR
 ### Typed props
 
 The extracted component declares its props as a `NameProps` interface,
-exported when the section moves to its own file. Each prop's type comes from
-your project's TypeScript, read at the section itself, so loop variables and
-narrowing from `if` and `switch` branches are accounted for:
+exported when the section moves to its own file. DevTools reads each prop's
+type at the section itself using your project's TypeScript when available and
+its own copy otherwise. This accounts for loop variables and narrowing from
+`if` and `switch` branches.
 
 | The type is…                                                          | It is written as…                                                                    |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
@@ -307,8 +307,8 @@ narrowing from `if` and `switch` branches are accounted for:
 | A named type exported from another module                             | That name, with an `import type` added                                               |
 | Not exported anywhere, such as Octane's internal setter type          | The full type, for example `(next: PanelId \| ((prev: PanelId) => PanelId)) => void` |
 
-If TypeScript can't be loaded from your project, types are estimated from the
-source and the card is marked **estimated types**.
+When inference cannot resolve a type, DevTools estimates it from the source and
+marks the card **estimated types**.
 
 ### Review and undo
 
@@ -489,15 +489,8 @@ requests from your own page.
 
 Requirements: [Bun](https://bun.sh/) and Node.js 22.22.2 or newer.
 
-Development currently links `beast-tsrx` from the sibling `../beast` checkout
-while Beast `0.13.8` awaits publication. Install and build that checkout, then
-register its package with Bun before installing Devtools. CI also needs that
-sibling checkout and link registration while this local dependency is in use.
-
 ```bash
-bun run --cwd ../beast build
-bun link --cwd ../beast
-bun install
+bun install --frozen-lockfile
 bun run check        # type check, tests, and plugin build
 bun run pack:check   # list the files npm would publish
 ```
