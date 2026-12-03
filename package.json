@@ -79,7 +79,8 @@
     "test": "bun test",
     "check": "bun run typecheck && bun run test && bun run build",
     "pack:check": "bun run build && npm pack --dry-run",
-    "prepublishOnly": "bun run check"
+    "prepublishOnly": "bun run check",
+    "publish": "bun run scripts/release.mjs"
   },
   "peerDependencies": {
     "@rsbuild/core": "^2.0.0",
